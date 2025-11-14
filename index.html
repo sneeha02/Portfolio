@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha Sharma | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Base Reset ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', sans-serif; background:#0b1a32; color:#e1e6ec; scroll-behavior:smooth; transition: background 0.3s, color 0.3s;}
+a { text-decoration:none; color:inherit; }
+section { padding:120px 20px; }
+.container { max-width:1200px; margin:0 auto; }
+
+/* ===== Header ===== */
+.nav-container {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 50px; background:rgba(11,26,50,0.95); position:fixed; width:100%; top:0; z-index:1000; transition: background 0.3s;
+}
+.nav-container .logo { font-size:1.6rem; font-weight:700; color:#8be9fd; }
+.nav-container .nav-links { display:flex; gap:30px; list-style:none; }
+.nav-container .nav-links li a { font-weight:500; color:#e1e6ec; transition: color 0.3s; }
+.nav-container .nav-links li a:hover { color:#ff6ec7; }
+.mode-toggle, .mobile-menu-btn {
+  background:none; border:none; cursor:pointer; font-size:1.4rem; color:#8be9fd; margin-left:15px;
+  transition: transform 0.3s;
+}
+.mode-toggle:hover, .mobile-menu-btn:hover { transform:scale(1.2); }
+
+/* Mobile Styles */
+@media(max-width:768px){
+  .nav-container { padding:15px 20px; }
+  .nav-links { 
+    position:absolute; top:70px; left:0; width:100%; background:#0b1a32; flex-direction:column; align-items:center;
+    gap:15px; padding:20px 0; display:none;
+  }
+  .nav-links.active { display:flex; }
+}
+
+/* ===== Hero Section ===== */
+#hero { height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; background:linear-gradient(135deg,#0b1a32,#10213b); position:relative; }
+#hero h1 { font-size:clamp(2rem,5vw,4rem); color:#fff; }
+#hero .typing { color:#ff6ec7; font-weight:600; }
+#hero p { margin-top:20px; font-size:1.2rem; color:#a0a8b3; }
+#hero .scroll-down { position:absolute; bottom:40px; font-size:1rem; color:#8be9fd; cursor:pointer; animation:bounce 2s infinite; }
+@keyframes bounce { 0%,20%,50%,80%,100%{transform:translateY(0);} 40%{transform:translateY(-10px);} 60%{transform:translateY(-5px);} }
+
+/* ===== About Section ===== */
+#about { display:flex; flex-direction:column; align-items:center; text-align:center; background:#0b1a32; padding:140px 20px; }
+#about img { width:180px; height:180px; border-radius:50%; border:4px solid #ff6ec7; margin-bottom:20px; object-fit:cover; }
+#about p { max-width:700px; color:#c0c8d4; line-height:1.6; margin-bottom:40px; font-size:1.1rem; }
+.counters { display:flex; gap:50px; justify-content:center; flex-wrap:wrap; }
+.counter { text-align:center; }
+.counter h3 { font-size:2.5rem; color:#8be9fd; }
+.counter p { margin-top:5px; color:#a0a8b3; }
+
+/* ===== Projects Section ===== */
+#projects { text-align:center; background:#0b1a32; padding:120px 20px; }
+#projects h2 { font-size:2.5rem; margin-bottom:50px; color:#ff6ec7; }
+.projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px; }
+.project-card { background:#11203c; border-radius:16px; overflow:hidden; transition:transform 0.4s, box-shadow 0.4s; cursor:pointer; height:420px; display:flex; flex-direction:column; justify-content:space-between; }
+.project-card:hover { transform:translateY(-10px); box-shadow:0 20px 35px rgba(0,0,0,0.5); }
+.project-card img { width:100%; height:180px; object-fit:cover; }
+.project-card .content { padding:20px; }
+.project-card h3 { font-size:1.5rem; color:#8be9fd; margin-bottom:10px; }
+.project-card p { color:#c0c8d4; margin-bottom:15px; }
+.project-card .tech { margin-bottom:10px; font-size:0.9rem; color:#a0a8b3; }
+.project-card .links a { margin-right:15px; color:#ff6ec7; padding:6px 12px; border-radius:6px; border:1px solid #ff6ec7; transition: all 0.3s; }
+.project-card .links a:hover { background:#ff6ec7; color:#0b1a32; }
+
+/* ===== Skills Section ===== */
+#skills { text-align:center; background:#0b1a32; padding:120px 20px; }
+#skills h2 { font-size:2.5rem; color:#ff6ec7; margin-bottom:50px; }
+.skill { margin-bottom:30px; max-width:600px; margin-left:auto;margin-right:auto; }
+.skill .skill-label { display:flex; justify-content:space-between; margin-bottom:8px; font-weight:500; color:#a0a8b3; font-size:1.1rem; }
+.skill .progress-bar { width:100%; background:#0f1b33; height:16px; border-radius:8px; overflow:hidden; }
+.skill .progress { height:100%; width:0; background:#8be9fd; transition:width 1.2s ease-in-out; }
+
+/* ===== Contact Section ===== */
+#contact { display:flex; flex-direction:column; align-items:center; text-align:center; background:#0b1a32; padding:120px 20px; }
+#contact h2 { font-size:2.5rem; color:#ff6ec7; margin-bottom:40px; }
+#contact form { display:flex; flex-direction:column; gap:15px; width:100%; max-width:500px; }
+#contact input, #contact textarea { padding:14px; border:none; border-radius:8px; background:#11203c; color:#e1e6ec; outline:none; font-size:1rem; }
+#contact button { padding:14px; border:none; border-radius:8px; background:#ff6ec7; color:#0b1a32; font-weight:600; cursor:pointer; transition: all 0.3s; font-size:1.1rem; }
+#contact button:hover { background:#8be9fd; color:#0b1a32; }
+#contact .social { margin-top:25px; }
+#contact .social a { margin:0 12px; color:#ff6ec7; font-size:1.4rem; transition: color 0.3s; }
+#contact .social a:hover { color:#8be9fd; }
+
+/* ===== Footer ===== */
+footer { text-align:center; background:#0b1324; color:#c0c8d4; padding:50px 20px; position:relative; }
+footer .container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px; }
+footer h3, footer h4 { margin-bottom:10px; }
+footer ul { list-style:none; line-height:2; padding:0; }
+footer ul li a { color:#c0c8d4; transition:color 0.3s; }
+footer ul li a:hover { color:#ff6ec7; }
+footer .back-to-top { position:absolute; right:20px; bottom:20px; background:#1a1f3c; border:none; padding:12px; border-radius:8px; color:#fff; cursor:pointer; font-size:1.1rem; transition: background 0.3s;}
+footer .back-to-top:hover { background:#ff6ec7; color:#0b1a32; }
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  #about img { width:140px;height:140px; }
+  .counters { gap:20px; }
+}
+
+.nav-container {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 50px; background:rgba(11,26,50,0.95); position:fixed; width:100%; top:0; z-index:1000; transition: background 0.3s;
+}
+
+.nav-container .nav-links {
+  display:flex; gap:30px; list-style:none; margin-left:auto; /* Move links closer to right */
+}
+.nav-container {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  background:rgba(11,26,50,0.95);
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+}
+
+.nav-links {
+  display:flex;
+  gap:30px;
+  list-style:none;
+  margin-left:auto; /* push links to the right */
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header id="header" style="position:fixed; top:0; left:0; width:100%; z-index:100; background:rgba(11,19,36,0.9); backdrop-filter:blur(10px); box-shadow:0 2px 10px rgba(0,0,0,0.3); transition: background 0.3s;">
+  <nav style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:15px 20px; font-family:sans-serif;">
+
+    <!-- Logo -->
+    <a href="#hero" id="logo" style="font-size:1.8rem; font-weight:bold; text-decoration:none; background:linear-gradient(90deg, #ff79c6, #8be9fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent; transition:transform 0.3s;"
+       onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+      Sneha<span style="color:#ff79c6;">.</span>
+    </a>
+
+    <!-- Nav Links + Toggle -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <ul style="display:flex; gap:30px; list-style:none; margin:0; padding:0;">
+        <li><a href="#hero" id="nav-home" style="color:#e1e6ec; text-decoration:none; font-weight:500; transition:all 0.3s;" 
+               onmouseover="this.style.color='#ff79c6'; this.style.transform='translateY(-2px)';" 
+               onmouseout="this.style.color='#e1e6ec'; this.style.transform='translateY(0)';">Home</a></li>
+        <li><a href="#about" id="nav-about" style="color:#e1e6ec; text-decoration:none; font-weight:500; transition:all 0.3s;" 
+               onmouseover="this.style.color='#ff79c6'; this.style.transform='translateY(-2px)';" 
+               onmouseout="this.style.color='#e1e6ec'; this.style.transform='translateY(0)';">About</a></li>
+        <li><a href="#projects" id="nav-projects" style="color:#e1e6ec; text-decoration:none; font-weight:500; transition:all 0.3s;" 
+               onmouseover="this.style.color='#ff79c6'; this.style.transform='translateY(-2px)';" 
+               onmouseout="this.style.color='#e1e6ec'; this.style.transform='translateY(0)';">Projects</a></li>
+        <li><a href="#skills" id="nav-skills" style="color:#e1e6ec; text-decoration:none; font-weight:500; transition:all 0.3s;" 
+               onmouseover="this.style.color='#ff79c6'; this.style.transform='translateY(-2px)';" 
+               onmouseout="this.style.color='#e1e6ec'; this.style.transform='translateY(0)';">Skills</a></li>
+        <li><a href="#contact" id="nav-contact" style="color:#e1e6ec; text-decoration:none; font-weight:500; transition:all 0.3s;" 
+               onmouseover="this.style.color='#ff79c6'; this.style.transform='translateY(-2px)';" 
+               onmouseout="this.style.color='#e1e6ec'; this.style.transform='translateY(0)';">Contact</a></li>
+      </ul>
+
+      <!-- Dark/Light Mode Toggle -->
+      <button id="theme-toggle" style="background:none; border:none; cursor:pointer; font-size:1.4rem; color:#e1e6ec; transition: color 0.3s;">🌙</button>
+    </div>
+
+  </nav>
+</header>
+
+
+<!-- Hero -->
+<!-- Hero Section -->
+<section id="hero" style="background:linear-gradient(135deg,#0b1324,#1c2541); color:#e1e6ec; height:100vh; display:flex; justify-content:center; align-items:center; text-align:center; padding:0 20px; position:relative; overflow:hidden;">
+
+  <div style="max-width:700px;">
+    <h1 style="font-size:3rem; margin-bottom:20px; line-height:1.2;">Hi, I'm <span class="typing" style="color:#ff79c6;"></span></h1>
+    
+    <p style="font-size:1.2rem; color:#c0c8d4; margin-bottom:20px;">
+      Web Developer • Front‑End • Creative Thinker • UI/UX Designer
+    </p>
+    
+    <p style="font-size:1rem; color:#a0a8b3; margin-bottom:50px; line-height:1.6;">
+      I craft visually stunning and user-friendly web experiences. With hands-on experience in <span style="color:#8be9fd; font-weight:bold;">Figma</span>, I design clean, interactive interfaces that make websites not just functional but delightful to use.
+    </p>
+
+    <div onclick="scrollToSection('about')" 
+         style="display:inline-block; padding:12px 20px; border:1px solid #ff79c6; border-radius:30px; cursor:pointer; color:#ff79c6; font-weight:bold; transition:all 0.3s;"
+         onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';"
+         onmouseout="this.style.background=''; this.style.color='#ff79c6';">
+      Scroll Down ↓
+    </div>
+  </div>
+
+  <!-- Typing Animation Script -->
+  <script>
+    const text = ["Sneha Sharma", "Frontend Developer", "Creative Thinker", "UI/UX Designer"];
+    let i = 0, j = 0;
+    let currentText = "";
+    let isDeleting = false;
+    const typingSpeed = 150;
+
+    function type() {
+      const typedElement = document.querySelector(".typing");
+      if(i >= text.length) i = 0;
+      const fullText = text[i];
+
+      if(!isDeleting){
+        currentText = fullText.slice(0, j+1);
+        j++;
+      } else {
+        currentText = fullText.slice(0, j-1);
+        j--;
+      }
+
+      typedElement.innerText = currentText;
+
+      if(!isDeleting && j === fullText.length){
+        isDeleting = true;
+        setTimeout(type, 1000);
+      } else if(isDeleting && j === 0){
+        isDeleting = false;
+        i++;
+        setTimeout(type, 500);
+      } else {
+        setTimeout(type, typingSpeed);
+      }
+    }
+
+    type();
+
+    // Scroll to Section Function
+    function scrollToSection(sectionId){
+      const section = document.getElementById(sectionId);
+      section.scrollIntoView({behavior:"smooth"});
+    }
+  </script>
+
+</section>
+
+
+<!-- About -->
+<!-- About Me Section -->
+<section id="about" style="background:linear-gradient(135deg,#0b1324,#1c2541); color:#e1e6ec; padding:100px 20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:50px; text-align:center;">
+
+  <!-- Profile Image -->
+  <div style="flex:1; min-width:250px; max-width:300px;">
+    <img src="./assets/girl.png" alt="Sneha Sharma" style="width:180px; height:180px; border-radius:50%; object-fit:cover; border:4px solid #ff79c6; box-shadow:0 10px 30px rgba(0,0,0,0.5); transition:transform 0.3s;" 
+         onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+  </div>
+
+  <!-- About Text and Counters -->
+  <div style="flex:2; min-width:300px; max-width:600px; text-align:left;">
+    <p style="font-size:1.1rem; line-height:1.7; margin-bottom:40px;">
+      Hello! I’m <span style="color:#ff79c6; font-weight:bold;">Sneha Sharma</span>, a passionate frontend developer. I build modern, responsive web experiences using <span style="color:#8be9fd;">React, Tailwind CSS, SHADCN UI</span>. I combine clean design with performant code to deliver polished websites.
+    </p>
+    
+    <!-- Counters -->
+    <div style="display:flex; gap:40px; justify-content:start; flex-wrap:wrap;">
+      <div style="background:#11203c; padding:20px; border-radius:16px; flex:1; min-width:120px; text-align:center; box-shadow:0 10px 20px rgba(0,0,0,0.3); transition:all 0.3s;"
+           onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 25px rgba(0,0,0,0.4)';"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.3)';">
+        <h3 data-target="4" style="font-size:2rem; color:#ff79c6; margin:0;">0</h3>
+        <p style="margin-top:5px; font-size:0.9rem; color:#a0a8b3;">Years Experience</p>
+      </div>
+      <div style="background:#11203c; padding:20px; border-radius:16px; flex:1; min-width:120px; text-align:center; box-shadow:0 10px 20px rgba(0,0,0,0.3); transition:all 0.3s;"
+           onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 25px rgba(0,0,0,0.4)';"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.3)';">
+        <h3 data-target="15" style="font-size:2rem; color:#ff79c6; margin:0;">0</h3>
+        <p style="margin-top:5px; font-size:0.9rem; color:#a0a8b3;">Projects Done</p>
+      </div>
+      <div style="background:#11203c; padding:20px; border-radius:16px; flex:1; min-width:120px; text-align:center; box-shadow:0 10px 20px rgba(0,0,0,0.3); transition:all 0.3s;"
+           onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 25px rgba(0,0,0,0.4)';"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.3)';">
+        <h3 data-target="8" style="font-size:2rem; color:#ff79c6; margin:0;">0</h3>
+        <p style="margin-top:5px; font-size:0.9rem; color:#a0a8b3;">Clients</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Counter Animation Script -->
+  <script>
+    const counters = document.querySelectorAll('#about h3[data-target]');
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / 100;
+
+        if(count < target){
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  </script>
+
+</section>
+
+
+<!-- Projects -->
+<!-- Projects Section -->
+<section id="projects" style="background:linear-gradient(135deg,#0b1324,#1c2541); color:#e1e6ec; padding:100px 20px; text-align:center;">
+  <h2 style="font-size:2.5rem; color:#ff79c6; margin-bottom:50px; letter-spacing:1px;">Projects</h2>
+  
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px; max-width:1200px; margin:0 auto;">
+    
+    <!-- Project 1: Portfolio Website -->
+    <div style="background:#11203c; border-radius:16px; overflow:hidden; width:320px; box-shadow:0 15px 30px rgba(0,0,0,0.4); cursor:pointer; display:flex; flex-direction:column; transition:all 0.3s;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 25px 40px rgba(0,0,0,0.5)'; this.querySelector('img').style.transform='scale(1.05)';"
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.4)'; this.querySelector('img').style.transform='scale(1)';">
+      <img src="https://source.unsplash.com/400x200/?website,code" alt="Portfolio Website" style="width:100%; height:180px; object-fit:cover; transition:transform 0.3s;">
+      <div style="padding:20px; text-align:left;">
+        <h3 style="color:#8be9fd; margin-bottom:10px; font-size:1.4rem;">Portfolio Website</h3>
+        <p style="color:#c0c8d4; margin-bottom:10px; font-size:0.95rem; line-height:1.5;">Personal portfolio website showcasing skills, projects, and contact form.</p>
+        <span style="font-size:0.85rem; color:#a0a8b3; margin-bottom:10px; display:inline-block;">HTML, CSS, JS</span>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <a href="#" target="_blank" style="color:#ff79c6; border:1px solid #ff79c6; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; transition:all 0.3s;"
+             onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';" 
+             onmouseout="this.style.background=''; this.style.color='#ff79c6';">Live</a>
+          <a href="#" target="_blank" style="color:#ff79c6; border:1px solid #ff79c6; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; transition:all 0.3s;"
+             onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';" 
+             onmouseout="this.style.background=''; this.style.color='#ff79c6';">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Task Management App -->
+    <div style="background:#11203c; border-radius:16px; overflow:hidden; width:320px; box-shadow:0 15px 30px rgba(0,0,0,0.4); cursor:pointer; display:flex; flex-direction:column; transition:all 0.3s;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 25px 40px rgba(0,0,0,0.5)'; this.querySelector('img').style.transform='scale(1.05)';"
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.4)'; this.querySelector('img').style.transform='scale(1)';">
+      <img src="https://source.unsplash.com/400x200/?tasks,app" alt="Task Management App" style="width:100%; height:180px; object-fit:cover; transition:transform 0.3s;">
+      <div style="padding:20px; text-align:left;">
+        <h3 style="color:#8be9fd; margin-bottom:10px; font-size:1.4rem;">Task Management App</h3>
+        <p style="color:#c0c8d4; margin-bottom:10px; font-size:0.95rem; line-height:1.5;">A simple app to add, edit, and delete tasks, keeping your workflow organized.</p>
+        <span style="font-size:0.85rem; color:#a0a8b3; margin-bottom:10px; display:inline-block;">PHP, JS, Bootstrap</span>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <a href="#" target="_blank" style="color:#ff79c6; border:1px solid #ff79c6; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; transition:all 0.3s;"
+             onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';" 
+             onmouseout="this.style.background=''; this.style.color='#ff79c6';">Live</a>
+          <a href="#" target="_blank" style="color:#ff79c6; border:1px solid #ff79c6; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; transition:all 0.3s;"
+             onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';" 
+             onmouseout="this.style.background=''; this.style.color='#ff79c6';">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: Quiz Application -->
+    <div style="background:#11203c; border-radius:16px; overflow:hidden; width:320px; box-shadow:0 15px 30px rgba(0,0,0,0.4); cursor:pointer; display:flex; flex-direction:column; transition:all 0.3s;"
+         onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 25px 40px rgba(0,0,0,0.5)'; this.querySelector('img').style.transform='scale(1.05)';"
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.4)'; this.querySelector('img').style.transform='scale(1)';">
+      <img src="https://source.unsplash.com/400x200/?quiz,game" alt="Quiz Application" style="width:100%; height:180px; object-fit:cover; transition:transform 0.3s;">
+      <div style="padding:20px; text-align:left;">
+        <h3 style="color:#8be9fd; margin-bottom:10px; font-size:1.4rem;">Quiz Application</h3>
+        <p style="color:#c0c8d4; margin-bottom:10px; font-size:0.95rem; line-height:1.5;">Interactive quiz app with multiple-choice questions and score tracking.</p>
+        <span style="font-size:0.85rem; color:#a0a8b3; margin-bottom:10px; display:inline-block;">JS, HTML, CSS</span>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <a href="#" target="_blank" style="color:#ff79c6; border:1px solid #ff79c6; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; transition:all 0.3s;"
+             onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';" 
+             onmouseout="this.style.background=''; this.style.color='#ff79c6';">Live</a>
+          <a href="#" target="_blank" style="color:#ff79c6; border:1px solid #ff79c6; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; transition:all 0.3s;"
+             onmouseover="this.style.background='#ff79c6'; this.style.color='#11203c';" 
+             onmouseout="this.style.background=''; this.style.color='#ff79c6';">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Skills -->
+<!-- Skills Section -->
+<section id="skills" style="background:linear-gradient(135deg,#0b1324,#1c2541); color:#e1e6ec; padding:80px 20px; text-align:center;">
+  <h2 style="font-size:2.5rem; color:#ff79c6; margin-bottom:20px;">Skills</h2>
+  <p style="color:#a0a8b3; max-width:600px; margin:0 auto 50px; line-height:1.6;">
+    I have experience in various technologies, frameworks, and tools that help me build amazing web projects.
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px; max-width:1000px; margin:0 auto;">
+
+    <!-- Programming Languages Card -->
+    <div style="background:#1c2541; padding:30px; border-radius:12px; flex:1; min-width:250px; box-shadow:0 8px 20px rgba(0,0,0,0.3); transition:transform 0.3s;">
+      <h3 style="color:#8be9fd; margin-bottom:25px;">Programming Languages</h3>
+      <div style="margin-bottom:15px;">
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">PHP <span>95%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:95%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:15px;">
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">C <span>90%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:90%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+      <div>
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">JavaScript <span>85%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:85%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frameworks / Libraries Card -->
+    <div style="background:#1c2541; padding:30px; border-radius:12px; flex:1; min-width:250px; box-shadow:0 8px 20px rgba(0,0,0,0.3); transition:transform 0.3s;">
+      <h3 style="color:#8be9fd; margin-bottom:25px;">Frameworks / Libraries</h3>
+      <div style="margin-bottom:15px;">
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">React <span>90%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:90%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:15px;">
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">Tailwind CSS <span>85%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:85%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+      <div>
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">Bootstrap <span>80%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:80%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools / Software Card -->
+    <div style="background:#1c2541; padding:30px; border-radius:12px; flex:1; min-width:250px; box-shadow:0 8px 20px rgba(0,0,0,0.3); transition:transform 0.3s;">
+      <h3 style="color:#8be9fd; margin-bottom:25px;">Tools / Software</h3>
+      <div style="margin-bottom:15px;">
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">VS Code <span>95%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:95%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:15px;">
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">Git & GitHub <span>90%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:90%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+      <div>
+        <span style="display:flex; justify-content:space-between; color:#a0a8b3;">Figma <span>85%</span></span>
+        <div style="background:#0f1b33; border-radius:6px; overflow:hidden; height:12px; margin-top:5px;">
+          <div style="width:85%; height:100%; background:#ff79c6;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- Contact -->
+<!-- Contact Section -->
+<section id="contact" style="background:linear-gradient(135deg,#0b1324,#1c2541); color:#e1e6ec; padding:80px 20px;">
+  <h2 style="font-size:2.5rem; color:#ff79c6; text-align:center; margin-bottom:10px;">Contact Me</h2>
+  <p style="text-align:center; color:#a0a8b3; max-width:600px; margin:0 auto 50px;">
+    I’d love to hear from you! Whether you have a project in mind, a question, or just want to say hello, feel free to reach out. Let’s build something amazing together.
+  </p>
+  
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; max-width:1000px; margin:0 auto; gap:40px;">
+
+    <!-- Left Column: Contact Info -->
+    <div style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:30px;">
+      <div style="display:flex; align-items:center; gap:15px;">
+        <i class="fas fa-envelope" style="color:#8be9fd; font-size:1.3rem;"></i>
+        <span>Email: <a href="mailto:sneha@example.com" style="color:#ff79c6;">sneha@example.com</a></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:15px;">
+        <i class="fas fa-phone" style="color:#8be9fd; font-size:1.3rem;"></i>
+        <span>Phone: +977 98XXXXXXXX</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:15px;">
+        <i class="fas fa-map-marker-alt" style="color:#8be9fd; font-size:1.3rem;"></i>
+        <span>Kathmandu, Nepal</span>
+      </div>
+      <div style="margin-top:20px;">
+        <a href="#" target="_blank" style="margin-right:15px; color:#ff79c6; font-size:1.5rem; transition:color 0.3s;">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="#" target="_blank" style="margin-right:15px; color:#ff79c6; font-size:1.5rem; transition:color 0.3s;">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:sneha@example.com" style="color:#ff79c6; font-size:1.5rem; transition:color 0.3s;">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Contact Form -->
+    <div style="flex:1; min-width:300px;">
+      <form id="contactForm" style="display:flex; flex-direction:column; gap:20px;">
+        <input type="text" id="name" placeholder="Your Name" required
+          style="padding:15px; border-radius:8px; border:none; outline:none; background:#11203c; color:#e1e6ec; font-size:1rem; box-shadow:0 4px 6px rgba(0,0,0,0.3);">
+        <input type="email" id="email" placeholder="Your Email" required
+          style="padding:15px; border-radius:8px; border:none; outline:none; background:#11203c; color:#e1e6ec; font-size:1rem; box-shadow:0 4px 6px rgba(0,0,0,0.3);">
+        <textarea id="message" rows="5" placeholder="Your Message" required
+          style="padding:15px; border-radius:8px; border:none; outline:none; background:#11203c; color:#e1e6ec; font-size:1rem; box-shadow:0 4px 6px rgba(0,0,0,0.3);"></textarea>
+        <button type="submit"
+          style="padding:15px; border:none; border-radius:8px; background:#ff79c6; color:#fff; font-weight:600; font-size:1rem; cursor:pointer; transition:background 0.3s, transform 0.2s;"
+          onmouseover="this.style.background='#ff4db6'; this.style.transform='scale(1.05)';"
+          onmouseout="this.style.background='#ff79c6'; this.style.transform='scale(1)';">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- Font Awesome CDN (if not included yet) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<!-- Footer -->
+<!-- Include Font Awesome CDN in <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<footer style="background:linear-gradient(135deg,#0b1324,#1c2541); color:#e1e6ec; padding:60px 20px;">
+  <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px;">
+    
+    <!-- About Column -->
+    <div style="flex:1; min-width:220px;">
+      <h3 style="color:#3fa9f5; font-size:1.5rem; margin-bottom:15px;">Sneha Sharma</h3>
+      <p style="line-height:1.6;">Passionate Frontend Developer & Web Designer creating clean, responsive, and modern web experiences.</p>
+    </div>
+
+    <!-- Quick Links Column -->
+    <div style="flex:1; min-width:180px;">
+      <h4 style="color:#fff; margin-bottom:15px; font-size:1.2rem;">Quick Links</h4>
+      <ul style="list-style:none; line-height:2;">
+        <li><a href="#hero" style="color:#c0c8d4; transition:color 0.3s;">Home</a></li>
+        <li><a href="#about" style="color:#c0c8d4; transition:color 0.3s;">About</a></li>
+        <li><a href="#projects" style="color:#c0c8d4; transition:color 0.3s;">Projects</a></li>
+        <li><a href="#skills" style="color:#c0c8d4; transition:color 0.3s;">Skills</a></li>
+        <li><a href="#contact" style="color:#c0c8d4; transition:color 0.3s;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Column -->
+    <div style="flex:1; min-width:220px;">
+      <h4 style="color:#fff; margin-bottom:15px; font-size:1.2rem;">Get In Touch</h4>
+      <p>Email: <a href="mailto:sneha@example.com" style="color:#8be9fd;">sneha@example.com</a></p>
+      <p>Phone: +977 98XXXXXXXX</p>
+      <p>Kathmandu, Nepal</p>
+      <div style="margin-top:15px;">
+        <a href="#" target="_blank" style="margin-right:15px; color:#ff79c6; font-size:1.5rem; transition:color 0.3s;">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="#" target="_blank" style="margin-right:15px; color:#ff79c6; font-size:1.5rem; transition:color 0.3s;">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:sneha@example.com" style="color:#ff79c6; font-size:1.5rem; transition:color 0.3s;">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="border-top:1px solid #1a1f3c; margin-top:40px; padding-top:20px; text-align:center; font-size:0.9rem; color:#778198;">
+    © 2025 Sneha Sharma. Made with <span style="color:#ff79c6;">❤</span> and lots of coffee
+  </div>
+</footer>
+
+
+<!-- ===== JS ===== -->
+<script>
+// Typing effect (slower speed)
+const texts = ["Sneha Sharma", "Web Developer", "Creative Coder"];
+let count = 0, index = 0, current = '', isDeleting = false;
+const typingEl = document.querySelector('.typing');
+function type() {
+  const fullText = texts[count];
+  if (isDeleting) { current = fullText.substring(0,index--); }
+  else { current = fullText.substring(0,index++); }
+  typingEl.textContent = current;
+  if(!isDeleting && index===fullText.length){ isDeleting=true; setTimeout(type,1500); }
+  else if(isDeleting && index===0){ isDeleting=false; count=(count+1)%texts.length; }
+  setTimeout(type,isDeleting?120:200); // slower
+}
+type();
+
+// Smooth scroll
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Counters animation
+const counters=document.querySelectorAll('.counter h3');
+counters.forEach(counter=>{
+  const update=()=>{
+    const target=+counter.getAttribute('data-target');
+    const current=+counter.innerText;
+    const increment=target/200;
+    if(current<target){counter.innerText=Math.ceil(current+increment);setTimeout(update,20);}
+    else{counter.innerText=target;}
+  }
+  update();
+});
+
+// Skill progress animation on scroll
+const progressBars=document.querySelectorAll('.progress');
+window.addEventListener('scroll',()=>{
+  progressBars.forEach(bar=>{
+    const rect=bar.getBoundingClientRect();
+    if(rect.top<window.innerHeight-50){bar.style.width=bar.getAttribute('data-progress');}
+  });
+});
+
+// Contact form validation
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const message=document.getElementById('message').value.trim();
+  if(!name||!email||!message){alert("Please fill all fields."); return;}
+  alert(`Thanks, ${name}! Your message has been sent.`);
+  this.reset();
+});
+
+
+
+// Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const navLinks = document.querySelector('.nav-links');
+mobileMenuBtn.addEventListener('click',()=>{ navLinks.classList.toggle('active'); });
+
+// Smooth nav links scroll
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    if(navLinks.classList.contains('active')) navLinks.classList.remove('active');
+  });
+});
+
+</script>
+
+</body>
+</html>
